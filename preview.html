@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>DID Quest - Retro RPG</title>
+<style>
+body{background:black;color:#33ff33;font-family:monospace;margin:0}
+#wrap{max-width:900px;margin:auto;padding:20px}
+#box{border:3px solid #33ff33;padding:15px;min-height:220px}
+button{background:black;color:#33ff33;border:1px solid #33ff33;padding:8px;margin:4px;font-family:monospace}
+h1{text-align:center}
+</style>
+</head>
+<body>
+<div id="wrap">
+<h1>DID QUEST: A Retro RPG</h1>
+<div id="box">
+<h2 id="title"></h2>
+<p id="text"></p>
+<div id="choices"></div>
+</div>
+</div>
+
+<script>
+const scenes={
+start:{
+t:"Town Entrance",
+x:"You are Alex, a student exploring the world to learn about Dissociative Identity Disorder (DID). Visit different locations to complete your research quest.",
+c:[["Visit the Library","definition"],["Visit the Museum","history"]]
+},
+definition:{
+t:"Library",
+x:"Definition: DID is a mental health disorder involving two or more distinct identity states. It can affect memory, behavior, emotions, and sense of self.",
+c:[["Go to the Clinic","symptoms"]]
+},
+history:{
+t:"History Museum",
+x:"DID was once called Multiple Personality Disorder. In 1994, the name changed to Dissociative Identity Disorder.",
+c:[["Go to the Clinic","symptoms"]]
+},
+symptoms:{
+t:"Health Clinic",
+x:"Symptoms may include memory gaps, dissociation, feeling detached from oneself, anxiety, depression, and identity changes.",
+c:[["Visit the Healing Center","treatment"]]
+},
+treatment:{
+t:"Healing Center",
+x:"The main treatment is psychotherapy (talk therapy). Trauma-focused therapy and treatment for related symptoms may also help.",
+c:[["Visit the Hall of Famous Cases","case"]]
+},
+case:{
+t:"Hall of Famous Cases",
+x:"One famous historical example is the Sybil case, which brought public attention to DID and sparked discussion among psychologists.",
+c:[["Return to School","finish"]]
+},
+finish:{
+t:"Quest Complete!",
+x:"You collected all five research topics: Definition, History, Symptoms, Treatments, and a Historical Example. Your psychology project is complete!",
+c:[["Play Again","start"]]
+}
+};
+
+function show(id){
+let s=scenes[id];
+title.textContent=s.t;
+text.textContent=s.x;
+choices.innerHTML="";
+s.c.forEach(a=>{
+let b=document.createElement('button');
+b.textContent=a[0];
+b.onclick=()=>show(a[1]);
+choices.appendChild(b);
+});
+}
+show('start');
+</script>
+</body>
+</html>
